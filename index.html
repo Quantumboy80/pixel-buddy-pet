@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Pixel Buddy • Your Screen-Chasing Companion</title>
+  <meta name="description" content="An interactive, pixel-art mouse chasing screen pet modeled after Sayan, inspired by the classic Oneko.">
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="app-container">
+    
+    <!-- Sidebar Control Panel (Glassmorphism) -->
+    <aside class="control-panel">
+      <header class="panel-header">
+        <div class="logo-area">
+          <div class="logo-icon">👾</div>
+          <div class="logo-text">
+            <h1>Pixel Buddy</h1>
+            <span>Mouse Chaser</span>
+          </div>
+        </div>
+        <div class="badge status-badge" id="pet-status-badge">Idle</div>
+      </header>
+
+      <!-- Pet Info & Stats -->
+      <section class="panel-section pet-info">
+        <div class="input-group">
+          <label for="pet-name-input">Rename Companion</label>
+          <input type="text" id="pet-name-input" value="Sayan Pixel" placeholder="Pet name..." maxlength="15">
+        </div>
+        
+        <div class="stats-container">
+          <div class="stat-card">
+            <div class="stat-header">
+              <span class="stat-icon">❤️</span>
+              <span class="stat-label">Happiness</span>
+              <span class="stat-value" id="happiness-val">100%</span>
+            </div>
+            <div class="progress-bar">
+              <div class="progress-fill happiness" id="happiness-fill" style="width: 100%;"></div>
+            </div>
+          </div>
+
+          <div class="stat-card">
+            <div class="stat-header">
+              <span class="stat-icon">⚡</span>
+              <span class="stat-label">Energy</span>
+              <span class="stat-value" id="energy-val">100%</span>
+            </div>
+            <div class="progress-bar">
+              <div class="progress-fill energy" id="energy-fill" style="width: 100%;"></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Mouse Chaser Calibration -->
+      <section class="panel-section chaser-settings">
+        <h2>⚙️ Chaser Settings</h2>
+        <div class="slider-group">
+          <div class="slider-header">
+            <span>Chase Speed</span>
+            <span class="slider-val-lbl" id="speed-lbl">8px</span>
+          </div>
+          <input type="range" id="chase-speed-slider" min="3" max="15" value="8" step="1">
+        </div>
+        
+        <div class="slider-group">
+          <div class="slider-header">
+            <span>Chase Delay</span>
+            <span class="slider-val-lbl" id="delay-lbl">0ms</span>
+          </div>
+          <input type="range" id="chase-delay-slider" min="0" max="1000" value="0" step="100">
+        </div>
+      </section>
+
+      <!-- Pomodoro Workspace -->
+      <section class="panel-section pomodoro-section">
+        <h2>⏱️ Focus Timer</h2>
+        <div class="pomodoro-timer">
+          <div class="timer-display" id="timer-display">25:00</div>
+          <div class="timer-state" id="timer-state">Ready to focus</div>
+          
+          <div class="timer-controls">
+            <button class="btn btn-primary" id="btn-timer-toggle">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="5 3 19 12 5 21 5 3"></polygon></svg>
+              <span>Start</span>
+            </button>
+            <button class="btn btn-secondary" id="btn-timer-reset">Reset</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- Quick Actions -->
+      <section class="panel-section actions-section">
+        <h2>🛠️ Companion Actions</h2>
+        <div class="actions-grid">
+          <button class="action-btn" id="action-pet" title="Give head pats">
+            <span class="action-icon">👋</span>
+            <span class="action-name">Pet Buddy</span>
+          </button>
+          <button class="action-btn" id="action-cookie" title="Feed cookies for happiness">
+            <span class="action-icon">🍪</span>
+            <span class="action-name">Feed Cookie</span>
+          </button>
+          <button class="action-btn" id="action-coffee" title="Trigger zoomies speed!">
+            <span class="action-icon">☕</span>
+            <span class="action-name">Give Coffee</span>
+          </button>
+          <button class="action-btn" id="action-review" title="Work together on code">
+            <span class="action-icon">💻</span>
+            <span class="action-name">Code Review</span>
+          </button>
+        </div>
+      </section>
+
+      <!-- Interaction Chat -->
+      <section class="panel-section chat-section">
+        <h2>💬 Chat with Buddy</h2>
+        <div class="chat-input-area">
+          <input type="text" id="chat-input" placeholder="Say 'hello', 'joke', 'dance'..." maxlength="100">
+          <button class="btn btn-primary btn-icon" id="chat-send" title="Send message">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="22" y1="2" x2="11" y2="13"></line><polygon points="22 2 15 22 11 13 2 9 22 2"></polygon></svg>
+          </button>
+        </div>
+      </section>
+
+      <!-- System Controls & Audio -->
+      <footer class="panel-footer">
+        <div class="footer-control">
+          <span>🔊 Sound Effects</span>
+          <label class="switch">
+            <input type="checkbox" id="sound-toggle" checked>
+            <span class="slider round"></span>
+          </label>
+        </div>
+        <div class="footer-control">
+          <span>🎯 Chase Mouse</span>
+          <label class="switch">
+            <input type="checkbox" id="chase-toggle" checked>
+            <span class="slider round"></span>
+          </label>
+        </div>
+        <div class="footer-control">
+          <span>💤 Sleep Mode</span>
+          <label class="switch">
+            <input type="checkbox" id="sleep-toggle">
+            <span class="slider round"></span>
+          </label>
+        </div>
+      </footer>
+    </aside>
+
+    <!-- Main Viewport Playground (Full Screen Overlay Mock) -->
+    <main class="playground" id="playground">
+      <div class="playground-overlay">
+        <div class="theme-selector">
+          <button class="theme-btn active" data-theme="dark" title="Dark Grid Mode">🌌 Space</button>
+          <button class="theme-btn" data-theme="retro" title="Retro Green Screen">📟 Retro</button>
+          <button class="theme-btn" data-theme="cozy" title="Warm Desk Amber">🪵 Amber</button>
+          <button class="theme-btn" data-theme="light" title="Clean Minimal White">🧼 Minimal</button>
+        </div>
+        <div class="pet-control-hints">
+          <span>🎯 Move cursor around the screen • Click pet to interact • Try Coffee!</span>
+        </div>
+      </div>
+
+      <!-- The Mouse Chasing Pet (Oneko) -->
+      <div class="pet-container" id="pet-container">
+        
+        <!-- Speech Bubble -->
+        <div class="speech-bubble" id="speech-bubble">
+          <div class="speech-text" id="speech-text">Move your mouse! I'm ready to chase! 🚀</div>
+          <div class="speech-arrow"></div>
+        </div>
+
+        <!-- Surprised bubble overlay for wakes -->
+        <div class="alert-bubble" id="alert-bubble">!</div>
+
+        <!-- Pet Sprite Area -->
+        <div class="pet-sprite-wrapper" id="pet-sprite-wrapper">
+          <img src="assets/pixel_idle.png" alt="Pixel Buddy" class="pet-sprite" id="pet-sprite">
+          <!-- Particles (e.g. Sleep / Hearts) -->
+          <div class="particle-emitter" id="particle-emitter"></div>
+        </div>
+
+        <!-- Shadow (Flattens dynamically) -->
+        <div class="pet-shadow" id="pet-shadow"></div>
+      </div>
+
+      <!-- Toast Alerts -->
+      <div class="dialogue-toaster" id="dialogue-toaster"></div>
+    </main>
+
+  </div>
+  
+  <script src="app.js"></script>
+</body>
+</html>
